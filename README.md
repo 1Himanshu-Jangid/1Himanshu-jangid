@@ -38,7 +38,7 @@
   <a href="https://1himanshu-jangid.github.io/potfolie/" target="_blank">
     <img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&logo=vercel&logoColor=38BDF8" alt="Portfolio" />
   </a>
-  <a href="https://www.instagram.com/1himanshu_jangid/" target="_blank">
+  <a href="https://www.instagram.com/_jangid_himanshu_/" target="_blank">
     <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
   </a>
 </div>
