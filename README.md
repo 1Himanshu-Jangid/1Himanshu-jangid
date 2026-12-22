@@ -1,4 +1,4 @@
-# ![](https://raw.githubusercontent.com/Akash-Salvi/Akash-Salvi/master/Hello(1).gif) [HIMANSHU JANGID](https://github.com/1Himanshu-Jangid) 👋
+# [HIMANSHU JANGID](https://github.com/1Himanshu-Jangid) 👋
 
 <p align="left">
   <img src="https://komarev.com/ghpvc/?username=1Himanshu-Jangid&label=Profile%20views&color=0e75b6&style=flat" alt="1Himanshu-Jangid" />
@@ -52,14 +52,3 @@
 </div>
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
-
-<h1>My Skills 🛠</h1>
-
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=py,c,cpp,html,css,js,kotlin,tailwind,git,github,vscode,androidstudio,figma,postman,vercel&theme=dark&perline=15" alt="My Skills" />
-  </a>
-</p>
-
-Don't forget to leave a ⭐ from [here](https://github.com/1Himanshu-Jangid) if you like 😁 <br/>
-Thank you for visiting...
