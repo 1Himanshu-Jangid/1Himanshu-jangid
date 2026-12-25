@@ -1,0 +1,15 @@
+<svg width="410" height="130" viewBox="0 0 410 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="408.5" height="128.5" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.3"/>
+  <rect x="314" y="16" width="76" height="22" rx="11" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="327" cy="27" r="3" fill="#22C55E">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="358" y="31" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">LIVE</text>
+  <text x="20" y="32" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700">milk</text>
+  <text x="20" y="58" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Mobile-first daily attendance tracker with Google</text>
+  <text x="20" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Sign-In, Cloud Firestore &amp; 1-click WhatsApp billing.</text>
+  <circle cx="25" cy="106" r="5" fill="#F1E05A"/>
+  <text x="36" y="110" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">JavaScript</text>
+  <text x="112" y="110" fill="#6E7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Firebase · Vercel</text>
+  <text x="390" y="110" text-anchor="end" fill="#58A6FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">OPEN ↗</text>
+</svg>

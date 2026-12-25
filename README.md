@@ -26,24 +26,44 @@
 
 ---
 
-### About Me
+### Engineering Focus
 
-I am an undergraduate **Computer Science & Artificial Intelligence** engineer at **SKIT Jaipur**, focused on building fast, reliable, and user-centric software across **local AI systems**, **modern web applications**, and **offline-first PWAs**.
-
-- **Core Focus:** Local GPU inference (`whisper.cpp` / Vulkan), clean frontend engineering, and full-stack cloud-synced apps
-- **Currently Exploring:** Applied Machine Learning, systems optimization, and scalable web architectures
-- **Portfolio:** [1himanshu-jangid.github.io/potfolie](https://1himanshu-jangid.github.io/potfolie/) &nbsp;|&nbsp; **Location:** Jaipur, India
+<div align="center">
+  <img width="100%" src="./assets/focus.svg" alt="Engineering Focus: Local AI, High-FPS Frontend, Offline-First Cloud PWAs" />
+</div>
 
 ---
 
 ### Featured Projects
 
-| Project | Overview | Stack |
-| :--- | :--- | :--- |
-| **[sotto](https://github.com/1Himanshu-Jangid/sotto)** | Privacy-first Windows voice-typing desktop app running 100% locally on Intel Iris Xe Vulkan GPU (`whisper.cpp`) | `Python` `Vulkan` `Win32` |
-| **[potfolie](https://github.com/1Himanshu-Jangid/potfolie)** | 4-page atmospheric portfolio featuring a 60/120fps canvas starfield and Apple Liquid Glass UI &nbsp;·&nbsp; [Live](https://1himanshu-jangid.github.io/potfolie/) | `HTML` `Tailwind CSS` `JavaScript` |
-| **[day2](https://github.com/1Himanshu-Jangid/day2)** | Offline-ready minimalist daily task PWA with automatic Supabase cloud sync and habit streak tracking | `JavaScript` `PWA` `Supabase` |
-| **[milk](https://github.com/1Himanshu-Jangid/milk)** | Mobile-first daily attendance tracker with Google Sign-In, Cloud Firestore, and 1-click WhatsApp billing &nbsp;·&nbsp; [Live](https://rahul-milk-5454.vercel.app) | `JavaScript` `Firebase` `Vercel` |
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%">
+        <a href="https://github.com/1Himanshu-Jangid/sotto" target="_blank">
+          <img width="100%" src="./assets/card-sotto.svg" alt="sotto — Local GPU Voice Typing App" />
+        </a>
+      </td>
+      <td width="50%">
+        <a href="https://1himanshu-jangid.github.io/potfolie/" target="_blank">
+          <img width="100%" src="./assets/card-potfolie.svg" alt="potfolie — 4-Page Atmospheric Portfolio" />
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%">
+        <a href="https://github.com/1Himanshu-Jangid/day2" target="_blank">
+          <img width="100%" src="./assets/card-day2.svg" alt="day2 — Offline-Ready Daily List PWA" />
+        </a>
+      </td>
+      <td width="50%">
+        <a href="https://rahul-milk-5454.vercel.app" target="_blank">
+          <img width="100%" src="./assets/card-milk.svg" alt="milk — Milk Khata Cloud Tracker" />
+        </a>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
 
