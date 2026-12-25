@@ -1,16 +1,16 @@
 <div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:0ea5e9&height=160&section=header&text=Himanshu%20Jangid&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=B.Tech%20CS%20(AI)%20%E2%80%A2%20Software%20%26%20AI%20Systems%20Engineer&descSize=16&descAlignY=62&animation=fadeIn" alt="Himanshu Jangid Banner" />
+  <img width="100%" src="./assets/header.svg" alt="Himanshu Jangid — Software & AI Systems Engineer" />
 </div>
 
 <div align="center">
   <a href="https://1himanshu-jangid.github.io/potfolie/">
-    <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=19&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&width=680&height=42&lines=Building+Privacy-First+AI+Desktop+%26+Web+Applications;B.Tech+Computer+Science+%26+AI+%40+SKIT+Jaipur;Open+to+Software+Engineering+%26+AI+Internships" alt="Typing Tagline" />
+    <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=18&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&width=760&height=40&lines=Privacy-First+AI+Desktop+%26+Web+Engineer;B.Tech+Computer+Science+%26+AI+%40+SKIT+Jaipur;Open+to+Software+Engineering+%26+AI+Internships" alt="Typing Tagline" />
   </a>
 </div>
 
 <div align="center">
   <a href="https://1himanshu-jangid.github.io/potfolie/" target="_blank">
-    <img src="https://img.shields.io/badge/Portfolio-0D1117?style=for-the-badge&logo=vercel&logoColor=38BDF8" alt="Portfolio" />
+    <img src="https://img.shields.io/badge/Portfolio-1E293B?style=for-the-badge&logo=vercel&logoColor=38BDF8" alt="Portfolio" />
   </a>
   <a href="https://www.linkedin.com/in/1himanshu-jangid/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
@@ -57,6 +57,7 @@ I am an undergraduate **Computer Science & Artificial Intelligence** engineer at
   <img src="https://img.shields.io/badge/Kotlin-161B22?style=flat-square&logo=kotlin&logoColor=7F52FF" alt="Kotlin" />
   <img src="https://img.shields.io/badge/HTML5-161B22?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
   <img src="https://img.shields.io/badge/CSS3-161B22?style=flat-square&logo=css3&logoColor=1572B6" alt="CSS3" />
+  <br/>
   <img src="https://img.shields.io/badge/Tailwind_CSS-161B22?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Supabase-161B22?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
   <img src="https://img.shields.io/badge/Firebase-161B22?style=flat-square&logo=firebase&logoColor=FFCA28" alt="Firebase" />
