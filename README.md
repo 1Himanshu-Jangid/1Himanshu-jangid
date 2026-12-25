@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="100%" src="./assets/header.svg" alt="Himanshu Jangid — Software & AI Systems Engineer" />
+  <img width="100%" src="./assets/hero-orbital.svg" alt="Himanshu Jangid — Software & AI Systems Engineer" />
 </div>
 
 <div align="center">
