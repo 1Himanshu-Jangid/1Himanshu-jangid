@@ -115,7 +115,7 @@
     </tr>
   </table>
   <br/>
-  <img src="https://streak-stats.demolab.com/?user=1Himanshu-Jangid&theme=github-dark-blue&hide_border=true&background=0D1117&stroke=30363D&ring=38BDF8&fire=38BDF8&currStreakLabel=38BDF8" alt="GitHub Streak" />
+  <img src="./assets/streak-stats.svg" alt="GitHub Streak" />
 </div>
 
 ---

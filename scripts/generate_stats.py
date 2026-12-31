@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_ACTOR") or os.environ.get("GH_USER") or "1Himanshu-Jangid"
@@ -46,6 +47,12 @@ query($login: String!) {
       restrictedContributionsCount
       contributionCalendar {
         totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
       }
     }
   }
@@ -182,12 +189,113 @@ def render_top_langs_svg(user: dict) -> str:
 """
 
 
+def fmt_short_date(iso_date: str) -> str:
+    d = date.fromisoformat(iso_date)
+    return d.strftime("%b ") + str(d.day)
+
+
+def compute_streak(user: dict) -> dict:
+    contrib = user["contributionsCollection"]
+    cal = contrib["contributionCalendar"]
+    total = cal["totalContributions"]
+
+    days = []
+    for week in cal.get("weeks", []):
+        for day in week.get("contributionDays", []):
+            days.append((day["date"], day["contributionCount"]))
+    days.sort(key=lambda x: x[0])
+
+    first_active = next((d for d, c in days if c > 0), days[0][0] if days else date.today().isoformat())
+    today_iso = days[-1][0] if days else date.today().isoformat()
+
+    # Longest streak
+    longest = 0
+    longest_start = ""
+    longest_end = ""
+    cur = 0
+    cur_start = ""
+    for d, c in days:
+        if c > 0:
+            if cur == 0:
+                cur_start = d
+            cur += 1
+            if cur > longest:
+                longest = cur
+                longest_start = cur_start
+                longest_end = d
+        else:
+            cur = 0
+
+    # Current streak (allow today to be 0 if user hasn't committed yet today)
+    current = 0
+    current_start = ""
+    current_end = ""
+    if days:
+        idx = len(days) - 1
+        if days[idx][1] == 0 and idx > 0:
+            idx -= 1
+        while idx >= 0 and days[idx][1] > 0:
+            if current == 0:
+                current_end = days[idx][0]
+            current_start = days[idx][0]
+            current += 1
+            idx -= 1
+
+    return {
+        "total": total,
+        "total_range": f"{fmt_short_date(first_active)} - Present",
+        "current": current,
+        "current_range": (
+            f"{fmt_short_date(current_start)} - {fmt_short_date(current_end)}"
+            if current > 1
+            else fmt_short_date(current_end if current == 1 else today_iso)
+        ),
+        "longest": longest,
+        "longest_range": (
+            f"{fmt_short_date(longest_start)} - {fmt_short_date(longest_end)}"
+            if longest > 1
+            else (fmt_short_date(longest_start) if longest == 1 else "—")
+        ),
+    }
+
+
+def render_streak_svg(user: dict) -> str:
+    s = compute_streak(user)
+    return f"""<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="493.5" height="193.5" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.3"/>
+  <!-- Dividers -->
+  <line x1="165" y1="30" x2="165" y2="165" stroke="#21262D" stroke-width="1.2"/>
+  <line x1="330" y1="30" x2="330" y2="165" stroke="#21262D" stroke-width="1.2"/>
+
+  <!-- Total Contributions -->
+  <text x="82.5" y="84" text-anchor="middle" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800">{s["total"]:,}</text>
+  <text x="82.5" y="116" text-anchor="middle" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Total Contributions</text>
+  <text x="82.5" y="140" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">{html.escape(s["total_range"])}</text>
+
+  <!-- Current Streak Ring & Flame -->
+  <circle cx="247.5" cy="70" r="39" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-dasharray="224 22" stroke-dashoffset="11" transform="rotate(-90 247.5 70)"/>
+  <g transform="translate(237.5, 19)">
+    <path d="M10 0C10 0 16.5 6.2 16.5 11.4C16.5 15.1 13.6 18 10 18C6.4 18 3.5 15.1 3.5 11.4C3.5 8.9 5.1 6.7 6.2 5.7C6.1 7.6 7.4 8.7 7.4 8.7C7.4 8.7 7.8 4.4 10 0Z" fill="#38BDF8" stroke="#0D1117" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <text x="247.5" y="80" text-anchor="middle" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800">{s["current"]:,}</text>
+  <text x="247.5" y="132" text-anchor="middle" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Current Streak</text>
+  <text x="247.5" y="156" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">{html.escape(s["current_range"])}</text>
+
+  <!-- Longest Streak -->
+  <text x="412.5" y="84" text-anchor="middle" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800">{s["longest"]:,}</text>
+  <text x="412.5" y="116" text-anchor="middle" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Longest Streak</text>
+  <text x="412.5" y="140" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">{html.escape(s["longest_range"])}</text>
+</svg>
+"""
+
+
 def main() -> int:
     user = fetch_stats()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "github-stats.svg").write_text(render_stats_svg(user), encoding="utf-8")
     (OUT_DIR / "top-langs.svg").write_text(render_top_langs_svg(user), encoding="utf-8")
-    print(f"Generated github-stats.svg and top-langs.svg for {USERNAME}")
+    (OUT_DIR / "streak-stats.svg").write_text(render_streak_svg(user), encoding="utf-8")
+    print(f"Generated github-stats.svg, top-langs.svg, and streak-stats.svg for {USERNAME}")
     return 0
 
 
