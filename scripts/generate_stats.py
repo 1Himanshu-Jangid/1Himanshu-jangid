@@ -83,18 +83,70 @@ def fetch_stats() -> dict:
     return data["data"]["user"]
 
 
-def render_stats_svg(user: dict) -> str:
+def rest_get_paginated(url: str) -> list:
+    items: list = []
+    page = 1
+    while True:
+        sep = "&" if "?" in url else "?"
+        req = urllib.request.Request(
+            f"{url}{sep}per_page=100&page={page}",
+            headers={
+                "Authorization": f"bearer {TOKEN}",
+                "Accept": "application/vnd.github+json",
+                "User-Agent": "profile-stats-generator",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                batch = json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            break
+        if not batch or not isinstance(batch, list):
+            break
+        items.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    return items
+
+
+def fetch_merged_days_and_commits(user: dict) -> tuple[dict[str, int], int]:
+    """Merge contributionCalendar days with commit dates across all accessible repos."""
+    by_day: dict[str, int] = {}
+    for week in user["contributionsCollection"]["contributionCalendar"].get("weeks", []):
+        for day in week.get("contributionDays", []):
+            if day["contributionCount"] > 0:
+                by_day[day["date"]] = int(day["contributionCount"])
+
+    commit_by_day: dict[str, int] = {}
+    total_commits = 0
+    for repo in user["repositories"]["nodes"]:
+        repo_name = repo["name"]
+        commits = rest_get_paginated(f"https://api.github.com/repos/{USERNAME}/{repo_name}/commits")
+        for c in commits:
+            commit_obj = c.get("commit") or {}
+            author = commit_obj.get("author") or {}
+            if author.get("name") == "github-actions[bot]":
+                continue
+            ds = (author.get("date") or "")[:10]
+            if ds:
+                commit_by_day[ds] = commit_by_day.get(ds, 0) + 1
+                total_commits += 1
+
+    all_dates = sorted(set(by_day) | set(commit_by_day))
+    merged = {d: max(by_day.get(d, 0), commit_by_day.get(d, 0)) for d in all_dates}
+    return merged, total_commits
+
+
+def render_stats_svg(user: dict, merged_total: int, total_commits: int) -> str:
     repos = user["repositories"]["nodes"]
     total_repos = user["repositories"]["totalCount"]
     total_stars = sum(r.get("stargazerCount", 0) for r in repos)
-    contrib = user["contributionsCollection"]
-    total_contributions = contrib["contributionCalendar"]["totalContributions"]
-    total_commits = contrib["totalCommitContributions"] + contrib.get("restrictedContributionsCount", 0)
     total_prs = user["pullRequests"]["totalCount"]
     followers = user["followers"]["totalCount"]
 
     rows = [
-        ("Total Contributions", f"{total_contributions:,}", "#38BDF8"),
+        ("Total Contributions", f"{merged_total:,}", "#38BDF8"),
         ("Commits (incl. private)", f"{total_commits:,}", "#4ADE80"),
         ("Repositories", f"{total_repos:,}", "#A5B4FC"),
         ("Stars Earned", f"{total_stars:,}", "#FBBF24"),
@@ -194,52 +246,53 @@ def fmt_short_date(iso_date: str) -> str:
     return d.strftime("%b ") + str(d.day)
 
 
-def compute_streak(user: dict) -> dict:
-    contrib = user["contributionsCollection"]
-    cal = contrib["contributionCalendar"]
-    total = cal["totalContributions"]
+def compute_streak(merged_days: dict[str, int]) -> dict:
+    total = sum(merged_days.values())
+    active_dates = sorted(d for d, c in merged_days.items() if c > 0)
+    if not active_dates:
+        today_iso = date.today().isoformat()
+        return {
+            "total": 0,
+            "total_range": today_iso,
+            "current": 0,
+            "current_range": fmt_short_date(today_iso),
+            "longest": 0,
+            "longest_range": "—",
+        }
 
-    days = []
-    for week in cal.get("weeks", []):
-        for day in week.get("contributionDays", []):
-            days.append((day["date"], day["contributionCount"]))
-    days.sort(key=lambda x: x[0])
+    first_active = active_dates[0]
+    last_active = active_dates[-1]
 
-    first_active = next((d for d, c in days if c > 0), days[0][0] if days else date.today().isoformat())
-    today_iso = days[-1][0] if days else date.today().isoformat()
-
-    # Longest streak
+    # Longest streak across consecutive calendar dates
     longest = 0
     longest_start = ""
     longest_end = ""
     cur = 0
     cur_start = ""
-    for d, c in days:
-        if c > 0:
-            if cur == 0:
-                cur_start = d
+    prev_date: date | None = None
+    for ds in active_dates:
+        dt = date.fromisoformat(ds)
+        if prev_date is not None and (dt - prev_date).days == 1:
             cur += 1
-            if cur > longest:
-                longest = cur
-                longest_start = cur_start
-                longest_end = d
         else:
-            cur = 0
+            cur = 1
+            cur_start = ds
+        if cur > longest:
+            longest = cur
+            longest_start = cur_start
+            longest_end = ds
+        prev_date = dt
 
-    # Current streak (allow today to be 0 if user hasn't committed yet today)
+    # Current streak (walk back from latest active date if it is today or yesterday)
+    today = date.today()
+    last_dt = date.fromisoformat(last_active)
     current = 0
     current_start = ""
     current_end = ""
-    if days:
-        idx = len(days) - 1
-        if days[idx][1] == 0 and idx > 0:
-            idx -= 1
-        while idx >= 0 and days[idx][1] > 0:
-            if current == 0:
-                current_end = days[idx][0]
-            current_start = days[idx][0]
-            current += 1
-            idx -= 1
+    if (today - last_dt).days <= 1:
+        current = cur
+        current_start = cur_start
+        current_end = last_active
 
     return {
         "total": total,
@@ -248,19 +301,19 @@ def compute_streak(user: dict) -> dict:
         "current_range": (
             f"{fmt_short_date(current_start)} - {fmt_short_date(current_end)}"
             if current > 1
-            else fmt_short_date(current_end if current == 1 else today_iso)
+            else fmt_short_date(current_end if current == 1 else today.isoformat())
         ),
         "longest": longest,
         "longest_range": (
             f"{fmt_short_date(longest_start)} - {fmt_short_date(longest_end)}"
             if longest > 1
-            else (fmt_short_date(longest_start) if longest == 1 else "—")
+            else fmt_short_date(longest_start)
         ),
     }
 
 
-def render_streak_svg(user: dict) -> str:
-    s = compute_streak(user)
+def render_streak_svg(merged_days: dict[str, int]) -> str:
+    s = compute_streak(merged_days)
     return f"""<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="0.75" y="0.75" width="493.5" height="193.5" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.3"/>
   <!-- Dividers -->
@@ -290,11 +343,22 @@ def render_streak_svg(user: dict) -> str:
 
 
 def main() -> int:
+    # In GitHub Actions without STATS_TOKEN, default GITHUB_TOKEN cannot read private repos.
+    # Avoid overwriting accurate private+public SVGs with lower public-only counts.
+    if os.environ.get("GITHUB_ACTIONS") == "true" and not os.environ.get("STATS_TOKEN"):
+        if (OUT_DIR / "streak-stats.svg").exists() and (OUT_DIR / "github-stats.svg").exists():
+            print("STATS_TOKEN secret not set; skipping overwrite so private repo stats are preserved.")
+            return 0
+
     user = fetch_stats()
+    merged_days, total_commits = fetch_merged_days_and_commits(user)
+    merged_total = sum(merged_days.values())
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "github-stats.svg").write_text(render_stats_svg(user), encoding="utf-8")
+    (OUT_DIR / "github-stats.svg").write_text(
+        render_stats_svg(user, merged_total, total_commits), encoding="utf-8"
+    )
     (OUT_DIR / "top-langs.svg").write_text(render_top_langs_svg(user), encoding="utf-8")
-    (OUT_DIR / "streak-stats.svg").write_text(render_streak_svg(user), encoding="utf-8")
+    (OUT_DIR / "streak-stats.svg").write_text(render_streak_svg(merged_days), encoding="utf-8")
     print(f"Generated github-stats.svg, top-langs.svg, and streak-stats.svg for {USERNAME}")
     return 0
 
