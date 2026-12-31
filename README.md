@@ -52,6 +52,18 @@
     </tr>
     <tr>
       <td width="50%">
+        <a href="https://github.com/1Himanshu-Jangid/bar" target="_blank">
+          <img width="100%" src="./assets/card-bar.svg" alt="Bar — Native C++ Windows Taskbar Monitor" />
+        </a>
+      </td>
+      <td width="50%">
+        <a href="https://github.com/1Himanshu-Jangid/reader" target="_blank">
+          <img width="100%" src="./assets/card-reader.svg" alt="Sunoo — Circle-to-Answer Windows AI Overlay" />
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%">
         <a href="https://github.com/1Himanshu-Jangid/day2" target="_blank">
           <img width="100%" src="./assets/card-day2.svg" alt="day2 — Offline-Ready Daily List PWA" />
         </a>
@@ -94,11 +106,11 @@
 <div align="center">
   <table>
     <tr>
-      <td align="center" width="52%">
-        <img src="https://github-readme-stats.vercel.app/api?username=1Himanshu-Jangid&show_icons=true&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=38bdf8&icon_color=38bdf8&text_color=c9d1d9&ring_color=38bdf8" alt="GitHub Stats" />
+      <td align="center" width="50%">
+        <img width="100%" src="./assets/github-stats.svg" alt="GitHub Stats" />
       </td>
-      <td align="center" width="48%">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=1Himanshu-Jangid&layout=compact&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=38bdf8&text_color=c9d1d9" alt="Top Languages" />
+      <td align="center" width="50%">
+        <img width="100%" src="./assets/top-langs.svg" alt="Top Languages" />
       </td>
     </tr>
   </table>
